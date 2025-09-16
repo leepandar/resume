@@ -1,0 +1,238 @@
+<html>
+
+<head>
+    <title>李达的简历</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Cache" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-ui@2.15.7/lib/theme-chalk/index.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+    <div id="app" v-cloak>
+
+        <el-row>
+            <el-col :span="5" class="head">
+                <img src="./img/head.png" />
+            </el-col>
+
+            <el-col :span="19" class="info">
+                <h1>{{resume.base.name}}</h1>
+                <p>{{resume.base.sex}} | {{resume.base.birthday}} | {{resume.base.address}}
+                    <img src="./img/phone.png" />{{resume.base.phone}}
+                    <img src="./img/mail.png" />{{resume.base.mail}}
+                </p>
+                <p>{{resume.base.jobState}} | {{resume.base.reportState}} | {{resume.base.experience}} | {{resume.base.position}} | {{resume.base.salary}}</p>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">个人优势</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="content1" v-html="resume.advantage.content"></div>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">工作经历</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <template v-for="item in resume.works">
+            <el-row class="little-title ">
+                <el-col :span="8">
+                    <b>{{item.company}}</b>
+                </el-col>
+                <el-col :span="10">
+                    {{item.position}}
+                </el-col>
+                <el-col :span="6">
+                    {{item.duration}}
+                </el-col>
+            </el-row>
+
+            <el-row>
+                <el-col>
+                    <div class="content1" v-html="item.content"></div>
+                </el-col>
+            </el-row>
+        </template>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">项目经历</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <template v-for="item in resume.projects">
+            <el-row class="little-title ">
+                <el-col :span="18">
+                    <b class="project">项目名称:{{item.name}}</b>
+                </el-col>
+                <el-col :span="6" class="project">
+                    {{item.position}}
+                </el-col>
+            </el-row>
+
+            <el-row class="little-title">
+                <el-col>
+                    <el-col :span="20">
+                        <b class="project1">项目简介:</b>
+                    </el-col>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <div class="content" v-html="item.desc"></div>
+                </el-col>
+            </el-row>
+
+            <el-row class="little-title">
+                <el-col>
+                    <el-col :span="20">
+                        <b class="project1">应用技术:</b>
+                    </el-col>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <div class="content" v-html="item.skill"></div>
+                </el-col>
+            </el-row>
+
+            <el-row class="little-title1">
+                <el-col>
+                    <el-col :span="20">
+                        <b class="project1">责任描述:</b>
+                    </el-col>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <div class="content1" v-html="item.content"></div>
+                </el-col>
+            </el-row>
+        </template>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">资格证书</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="little-title">
+                    <ul class="tag">
+                        <li v-for="item in resume.certificates">{{item}}</li>
+                    </ul>
+
+                </div>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">教育经历</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <template v-for="item in resume.educations">
+            <el-row class="little-title">
+                <el-col :span="6">
+                    {{item.school}}
+                </el-col>
+                <el-col :span="5">
+                    {{item.level}}
+                </el-col>
+                <el-col :span="7">
+                    {{item.professional}}
+                </el-col>
+                <el-col :span="6">
+                    {{item.duration}}
+                </el-col>
+            </el-row>
+        </template>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">成果展示</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <template v-for="item in resume.achievement">
+            <el-row class="little-title">
+                <el-col :span="24">
+                    <span>{{item.name}} : {{item.address}}</span>
+                </el-col>
+            </el-row>
+        </template>
+
+        <el-row class="little-title">
+            <el-col :span="24">
+                <span>文章累计阅读量超</span><span style="font-size: 18px">100</span><span>万次</span>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="large-title">
+                    <div class="title">
+                        <p class="text">自我评价</p>
+                        <p class="color"></p>
+                    </div>
+                </div>
+            </el-col>
+        </el-row>
+
+        <el-row>
+            <el-col>
+                <div class="content" v-html="resume.evaluation"></div>
+            </el-col>
+        </el-row>
+    </div>
+</body>
+<!--<script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>-->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/element-ui@2.15.7/lib/index.js"></script>
+<script src="./js/index.js?v=1.0.2"></script>
+</html>
